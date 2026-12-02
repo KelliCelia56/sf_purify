@@ -59,6 +59,10 @@ public final class XposedInit implements IXposedHookLoadPackage {
                     Bundle settings = app.getContentResolver().call(SettingsProvider.URI, "settings", null, null);
                     if (settings != null) apply(settings);
                 } catch (RuntimeException e) { Log.w(TAG, "Using last applied settings", e); }
+                if (supported) {
+                    try { SplashSkip.installColdStart(a.getClassLoader()); }
+                    catch (Throwable e) { Log.w(TAG, "Using splash skip control", e); }
+                }
                 if (supported) worker.post(() -> {
                     try {
                         if (shelf.enabled) { shelf.reload(); shelf.write(false); }

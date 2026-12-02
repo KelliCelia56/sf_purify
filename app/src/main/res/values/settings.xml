@@ -1,7 +1,7 @@
 <resources>
     <string name="launch_group">启动</string>
     <string name="skip_splash">自动跳过开屏广告</string>
-    <string name="skip_hint">开屏页出现跳过按钮时立即执行</string>
+    <string name="skip_hint">冷启动时跳过广告请求，其他适配的开屏页自动点击跳过</string>
     <string name="shelf_group">书架</string>
     <string name="shelf_title">替换编辑推荐</string>
     <string name="shelf_hint">从自己的书架每日抽取一组轮播书目</string>
