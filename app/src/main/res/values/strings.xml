@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">菠萝净化</string>
+    <string name="module_description">跳过开屏广告，用书架里的书替换编辑推荐</string>
+    <string-array name="xposedscope"><item>com.sfacg</item></string-array>
+</resources>

@@ -1,0 +1,26 @@
+<resources>
+    <string name="launch_group">启动</string>
+    <string name="skip_splash">自动跳过开屏广告</string>
+    <string name="skip_hint">开屏页出现跳过按钮时立即执行</string>
+    <string name="shelf_group">书架</string>
+    <string name="shelf_title">替换编辑推荐</string>
+    <string name="shelf_hint">从自己的书架每日抽取一组轮播书目</string>
+    <string name="count_title">轮播数量</string>
+    <string name="book_count">%1$d 本</string>
+    <string name="refresh">换一批书</string>
+    <string name="sync">重新读取书架</string>
+    <string name="host_group">模块状态</string>
+    <string name="checking">正在连接菠萝包</string>
+    <string name="connected">已连接菠萝包</string>
+    <string name="disconnected">等待菠萝包连接</string>
+    <string name="unsupported">当前版本尚未适配</string>
+    <string name="offline_hint">设置已保存在本机。在 LSPosed 勾选菠萝包，打开应用后返回此页。</string>
+    <string name="version_hint">当前适配菠萝包 5.2.96（5296）。</string>
+    <string name="empty_shelf">尚未读到书目。打开书架后可重新读取。</string>
+    <string name="pool">书架有 %1$d 本可用于推荐的书</string>
+    <string name="applied">已更新推荐，书池共 %1$d 本。回到书架下拉刷新即可查看。</string>
+    <string name="shelf_off">已关闭编辑推荐替换</string>
+    <string name="cache_failed">本次未能写入推荐缓存，可进入书架后重试。</string>
+    <string name="open_target">打开菠萝包轻小说</string>
+    <string name="missing_app">未找到菠萝包轻小说的启动入口</string>
+</resources>
