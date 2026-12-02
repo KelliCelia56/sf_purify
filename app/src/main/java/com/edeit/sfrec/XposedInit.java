@@ -91,11 +91,14 @@ public final class XposedInit implements IXposedHookLoadPackage {
         BroadcastReceiver commands = new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent i) {
                 try {
+                    boolean wasEnabled = shelf.enabled;
+                    int oldCount = shelf.count;
                     Bundle settings = i.getBundleExtra("settings");
                     if (settings != null) apply(settings);
                     String cmd = i.getStringExtra("cmd");
                     boolean ok = true;
-                    if (supported && !"query".equals(cmd)) {
+                    boolean shelfChanged = shelf.enabled != wasEnabled || shelf.count != oldCount;
+                    if (supported && ("sync".equals(cmd) || "refresh".equals(cmd) || shelfChanged)) {
                         if (shelf.enabled) {
                             if ("sync".equals(cmd) || shelf.size() == 0) shelf.reload();
                             ok = shelf.write("refresh".equals(cmd));

@@ -26,7 +26,7 @@ adb install -r SF-Purify-2.0.0.apk
 | 文件 | 职责 |
 | --- | --- |
 | `XposedInit.java` | 在宿主主进程初始化，检查适配版本，注册设置命令和生命周期回调 |
-| `SplashSkip.java` | 在已适配的开屏页识别宿主自己的跳过操作 |
+| `SplashSkip.java` | 在 5296 的冷启动广告入口交还宿主导航，其他适配的开屏页识别跳过控件 |
 | `Bookshelf.java` | 从宿主书架库读取可展示的书目，构建轮播，维护单条推荐缓存 |
 | `ShelfRecommendations.java` | 处理特殊推荐响应中的 `data.pocketCoverPush` 和每日抽样 |
 | `ConfigActivity.kt`、`SettingsProvider.java` | Miuix 设置页、设置持久化、跨进程读取和执行结果回传 |

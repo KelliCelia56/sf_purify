@@ -66,7 +66,7 @@ class ConfigActivity : ComponentActivity() {
                 if (sequence != request || isDestroyed) return
                 val result = getResultExtras(false)
                 val replied = resultCode == Activity.RESULT_OK && result != null
-                connected = replied && result?.getBoolean("supported") == true
+                connected = replied && result.getBoolean("supported")
                 connection = when {
                     !replied -> R.string.disconnected
                     !connected -> R.string.unsupported
@@ -76,7 +76,7 @@ class ConfigActivity : ComponentActivity() {
                     !replied -> getString(R.string.offline_hint)
                     !connected -> getString(R.string.version_hint)
                     !shelf -> getString(R.string.shelf_off)
-                    result!!.getInt("size") == 0 -> getString(R.string.empty_shelf)
+                    result.getInt("size") == 0 -> getString(R.string.empty_shelf)
                     !result.getBoolean("ok") -> getString(R.string.cache_failed)
                     command == "refresh" || command == "sync" -> getString(R.string.applied, result.getInt("size"))
                     else -> getString(R.string.pool, result.getInt("size"))

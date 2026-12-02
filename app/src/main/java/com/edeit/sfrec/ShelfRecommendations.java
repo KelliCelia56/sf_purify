@@ -31,7 +31,11 @@ final class ShelfRecommendations {
         return shelf.pick(count, seed);
     }
     boolean write(boolean shuffle) throws JSONException {
-        if (!enabled || size() == 0) return false;
+        if (!enabled) return false;
+        if (size() == 0) {
+            restore();
+            return false;
+        }
         if (shuffle) cache.edit().putString("shuffleDay", day()).putLong("shuffleSeed", System.nanoTime()).apply();
         boolean written = shelf.updateCache(pick());
         if (written) cache.edit().putBoolean("managed", true).apply();
