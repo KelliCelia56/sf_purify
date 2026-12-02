@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 /** Use the ad page's own Skip action when its control becomes available. */
 final class SplashSkip implements ViewTreeObserver.OnGlobalLayoutListener {
     private static final Pattern LABEL = Pattern.compile(
-            "(?:跳过(?:广告)?|skip(?: ad)?)(?:[（(]?\\d{1,2}(?:s|秒)?[)）]?)?|(?:\\d{1,2}(?:s|秒)?)跳过",
+            "(?:跳过(?:广告)?|skip(?:ad)?)(?:[｜|（(]?\\d{1,2}(?:s|秒)?[)）]?)?|(?:\\d{1,2}(?:s|秒)?)跳过",
             Pattern.CASE_INSENSITIVE);
     private final Activity activity;
     private final View root;
@@ -47,7 +47,7 @@ final class SplashSkip implements ViewTreeObserver.OnGlobalLayoutListener {
         });
     }
     private static boolean labelled(CharSequence text) {
-        return text != null && text.length() <= 24 && LABEL.matcher(text.toString().replaceAll("\\s+", "")).matches();
+        return text != null && text.length() <= 24 && LABEL.matcher(text.toString().replaceAll("[\\s\\p{Z}]+", "")).matches();
     }
     private static View find(View view) {
         if (!view.isShown()) return null;
