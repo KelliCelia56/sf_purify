@@ -56,7 +56,8 @@ public final class XposedInit implements IXposedHookLoadPackage {
                 if (initialized) return;
                 initialized = true;
                 try {
-                    Bundle settings = app.getContentResolver().call(SettingsProvider.URI, "settings", null, null);
+                    Bundle settings = app.getContentResolver().call(SettingsProvider.URI, "settings", null,
+                            SettingsProvider.settings(cached));
                     if (settings != null) apply(settings);
                 } catch (RuntimeException e) { Log.w(TAG, "Using last applied settings", e); }
                 if (supported) {

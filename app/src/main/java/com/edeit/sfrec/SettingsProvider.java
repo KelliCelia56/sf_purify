@@ -27,14 +27,24 @@ public final class SettingsProvider extends ContentProvider {
         return result;
     }
     @Override public boolean onCreate() { return true; }
-    @Override public Bundle call(String method, String arg, Bundle extras) {
+    @Override public synchronized Bundle call(String method, String arg, Bundle extras) {
         int uid = Binder.getCallingUid();
         String[] packages = getContext().getPackageManager().getPackagesForUid(uid);
         if (uid != Process.myUid() && (packages == null || !Arrays.asList(packages).contains(TARGET))) {
             throw new SecurityException("Caller outside module scope");
         }
         if (!"settings".equals(method)) throw new IllegalArgumentException(method);
-        return settings(prefs(getContext()));
+        SharedPreferences preferences = prefs(getContext());
+        // Some 1.0 installations only saved the last confirmed values inside the host.
+        if (extras != null) {
+            SharedPreferences.Editor migration = preferences.edit();
+            if (!preferences.contains("enabled") && extras.containsKey("enabled"))
+                migration.putBoolean("enabled", extras.getBoolean("enabled"));
+            if (!preferences.contains("count") && extras.containsKey("count"))
+                migration.putInt("count", Math.max(1, Math.min(10, extras.getInt("count"))));
+            migration.apply();
+        }
+        return settings(preferences);
     }
     @Override public Cursor query(Uri uri, String[] columns, String where, String[] args, String order) { return null; }
     @Override public String getType(Uri uri) { return null; }

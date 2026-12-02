@@ -35,10 +35,6 @@ class ConfigActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val stored = SettingsProvider.settings(prefs)
-        splash = stored.getBoolean("splash")
-        shelf = stored.getBoolean("enabled")
-        count = stored.getInt("count")
         enableEdgeToEdge()
         setContent {
             MiuixTheme(controller = remember { ThemeController(ColorSchemeMode.System) }) {
@@ -48,6 +44,10 @@ class ConfigActivity : ComponentActivity() {
     }
     override fun onResume() {
         super.onResume()
+        val stored = SettingsProvider.settings(prefs)
+        splash = stored.getBoolean("splash")
+        shelf = stored.getBoolean("enabled")
+        count = stored.getInt("count")
         send("query")
     }
 
