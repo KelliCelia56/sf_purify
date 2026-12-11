@@ -10,14 +10,14 @@
 | 项目 | 支持情况 |
 | --- | --- |
 | 菠萝包轻小说 | **5.2.96（5296）**，包名 `com.sfacg` |
-| 模块包名 | `com.edeit.sfrec` |
+| 模块包名 | `io.github.kellicelia56.sfpurify` |
 | Android | 模块最低 Android 7.0（API 24），已在 Android 17 真机验证 |
 | 运行环境 | LSPosed 已激活 |
 
 ## 安装与设置
 
 1. 在 LSPosed 的仓库页安装「菠萝净化」，或下载 Release 中的签名 APK。
-2. 启用模块，将作用域设为「菠萝包轻小说」。
+2. 如已安装旧包 `com.edeit.sfrec`，先在 LSPosed 停用旧模块。启用新包，将作用域设为「菠萝包轻小说」。
 3. 完全关闭并重启菠萝包，返回模块设置页确认连接。点击「换一批书」后，回书架下拉刷新。
 
 ![菠萝净化设置页](images/settings.png)

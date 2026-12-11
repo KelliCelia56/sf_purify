@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <queries><package android:name="com.sfacg" /></queries>
-    <permission android:name="com.edeit.sfrec.CONTROL" android:protectionLevel="signature" />
-    <uses-permission android:name="com.edeit.sfrec.CONTROL" />
+    <permission android:name="${applicationId}.CONTROL" android:protectionLevel="signature" />
+    <uses-permission android:name="${applicationId}.CONTROL" />
     <application android:label="@string/app_name" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <meta-data android:name="xposedmodule" android:value="true" />
         <meta-data android:name="xposeddescription" android:value="@string/module_description" />
@@ -13,6 +13,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <provider android:name=".SettingsProvider" android:authorities="com.edeit.sfrec.settings" android:exported="true" />
+        <provider android:name=".SettingsProvider" android:authorities="${applicationId}.settings" android:exported="true" />
     </application>
 </manifest>

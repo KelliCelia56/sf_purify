@@ -13,9 +13,9 @@ import java.util.Arrays;
 
 public final class SettingsProvider extends ContentProvider {
     static final String TARGET = "com.sfacg";
-    static final String ACTION = "com.edeit.sfrec.APPLY";
-    static final String PERMISSION = "com.edeit.sfrec.CONTROL";
-    static final Uri URI = Uri.parse("content://com.edeit.sfrec.settings");
+    static final String ACTION = BuildConfig.APPLICATION_ID + ".APPLY";
+    static final String PERMISSION = BuildConfig.APPLICATION_ID + ".CONTROL";
+    static final Uri URI = Uri.parse("content://" + BuildConfig.APPLICATION_ID + ".settings");
     static SharedPreferences prefs(Context context) {
         return context.getSharedPreferences("sfrec", Context.MODE_PRIVATE);
     }
@@ -35,9 +35,11 @@ public final class SettingsProvider extends ContentProvider {
         }
         if (!"settings".equals(method)) throw new IllegalArgumentException(method);
         SharedPreferences preferences = prefs(getContext());
-        // Some 1.0 installations only saved the last confirmed values inside the host.
+        // Restore values last applied inside the host when the module has a fresh install.
         if (extras != null) {
             SharedPreferences.Editor migration = preferences.edit();
+            if (!preferences.contains("splash") && extras.containsKey("splash"))
+                migration.putBoolean("splash", extras.getBoolean("splash"));
             if (!preferences.contains("enabled") && extras.containsKey("enabled"))
                 migration.putBoolean("enabled", extras.getBoolean("enabled"));
             if (!preferences.contains("count") && extras.containsKey("count"))

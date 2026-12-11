@@ -11,15 +11,17 @@
 | 菠萝包轻小说 | **5.2.96（5296）**，包名 `com.sfacg` |
 | Android | 模块最低 Android 7.0（API 24），已在 Android 17 真机验证 |
 | 运行环境 | LSPosed 已激活 |
-| 模块包名 | `com.edeit.sfrec` |
+| 模块包名 | `io.github.kellicelia56.sfpurify` |
 
 宿主版本变化后，模块会暂停开屏净化和推荐替换，直至该版本完成适配。
 
 ## 安装
 
-1. 安装已签名的 APK。旧版「编辑推荐」使用相同签名时，可以直接覆盖安装。[GitHub Releases](https://github.com/KelliCelia56/sf_purify/releases)
-2. 在 LSPosed 中启用「菠萝净化」，将作用域设为「菠萝包轻小说」。
+1. 安装 2.1.0 或更新版本的签名 APK。[GitHub Releases](https://github.com/KelliCelia56/sf_purify/releases)
+2. 从旧包 `com.edeit.sfrec` 迁移时，先在 LSPosed 停用旧模块，再启用新包，将作用域设为「菠萝包轻小说」。
 3. 完全关闭菠萝包，再从桌面启动。打开「菠萝净化」，在「模块状态」中确认连接。
+
+Android 会将新包作为独立应用安装。首次连上菠萝包时，新模块会读取宿主保存的上次生效设置。确认新模块可用后，可按需卸载旧模块。
 
 ## 使用
 

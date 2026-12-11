@@ -14,12 +14,12 @@ Windows 可执行 `gradlew.bat :app:assembleRelease`。设置 `ANDROID_HOME` 或
 用 Android SDK Build Tools 的 `apksigner` 签名。密钥放在工作区外；命令运行时按提示输入密码。
 
 ```sh
-apksigner sign --ks /path/to/module.keystore --out SF-Purify-2.0.0.apk app/build/outputs/apk/release/app-release-unsigned.apk
-apksigner verify --verbose --print-certs SF-Purify-2.0.0.apk
-adb install -r SF-Purify-2.0.0.apk
+apksigner sign --ks /path/to/module.keystore --out SF-Purify-2.1.0.apk app/build/outputs/apk/release/app-release-unsigned.apk
+apksigner verify --verbose --print-certs SF-Purify-2.1.0.apk
+adb install -r SF-Purify-2.1.0.apk
 ```
 
-现有模块包名为 `com.edeit.sfrec`。覆盖旧版需要相同的签名证书。签名不同的独立开发版本应使用单独的测试环境。设备上的旧工程压缩包包含签名材料，发布源码请使用仓库导出。
+模块的 application ID 为 `io.github.kellicelia56.sfpurify`。后续覆盖安装这个包时继续使用同一签名证书。旧版 `com.edeit.sfrec` 作为独立应用管理，迁移时先在 LSPosed 停用旧模块。设备上的旧工程压缩包包含签名材料，发布源码请使用仓库导出。
 
 ## 代码入口
 
