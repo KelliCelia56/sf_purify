@@ -38,15 +38,15 @@ Android 会将新包作为独立应用安装。首次连上菠萝包时，新模
 
 <img src="docs/xposed/repository/images/settings.png" width="320" alt="菠萝净化设置页，展示开屏广告、书架推荐和模块连接状态">
 
-## 故障排查
-
-显示「等待菠萝包连接」时，在 LSPosed 核对作用域，启动菠萝包后返回模块设置页。启动后数秒闪退时，可对照设备的进程退出记录和原生崩溃日志。[真机排查记录](docs/startup.md)
-
 ## 开发
 
 设置页采用 Miuix 0.9.5-rc02。组件用法和页面规范参考 [Miuix Skills](https://github.com/limczhh/miuix-skill)。
 
 项目使用 Gradle Wrapper 构建，GitHub Actions 会生成未签名 Release APK。[构建与签名](docs/build.md) · [Xposed 模块仓库提交流程](docs/xposed/README.md)
+
+## 致谢
+
+感谢 OpenAI Codex 协助本项目的开发、测试与文档整理。
 
 ## 许可证
 
